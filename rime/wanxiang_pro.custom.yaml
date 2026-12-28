@@ -1,0 +1,12 @@
+# 万象拼音 PRO：小鹤双拼 + 鹤形辅助码。适用于 15.14.2。
+patch:
+  speller/algebra:
+    __patch:
+      - wanxiang_algebra:/pro/小鹤双拼   # 上游默认是自然码
+      - wanxiang_algebra:/pro/直接辅助   # 双拼后直接接辅码，例如 vidca 是“直到”
+  menu/page_size: 9
+  # 参考上文选词：用刚上屏的内容辅助排序。不需要时删除这一行。
+  translator/contextual_suggestions: true
+  # 下面两行按开关的顺序号定位，升级万象后应重新核对。
+  switches/@0/reset: 0    # ascii_mode：切换窗口后回到中文
+  switches/@10/reset: 1   # comment_off / fuzhu_hint / tone_hint：候选旁显示辅码

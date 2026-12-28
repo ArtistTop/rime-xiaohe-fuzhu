@@ -1,0 +1,11 @@
+# 左 Shift 和 Caps Lock 把已输入的编码按英文上屏，右 Shift 和 Ctrl 不切换中英文。
+patch:
+  schema_list:
+    - schema: wanxiang_pro
+  ascii_composer/good_old_caps_lock: true
+  ascii_composer/switch_key:
+    Caps_Lock: commit_code
+    Shift_L: commit_code
+    Shift_R: noop
+    Control_L: noop
+    Control_R: noop

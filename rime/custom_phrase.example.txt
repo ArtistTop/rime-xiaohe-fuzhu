@@ -1,0 +1,5 @@
+# 自定义短语示例。格式：短语<Tab>编码<Tab>权重。
+# 复制到 ~/Library/Rime/custom_phrase.txt 后修改。其中可能含个人信息，不宜提交到公开仓库。
+好的	hd	100
+没问题	mwt	100
+GitHub	gh	100

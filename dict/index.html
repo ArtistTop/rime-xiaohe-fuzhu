@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小鹤辅码字典</title>
+<meta name="claude:search" content="小鹤双拼加鹤形辅码的查询字典，适用于万象拼音 PRO。输入汉字、词语、拼音或双拼编码，查看辅码、每个码的来历和重码词该补哪一码；点红色键盘上的键，可看该键对应的偏旁和例字。也叫鹤形辅助码表、双拼重码速查表。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131416);--ink:light-dark(#15171a,#f1f1ee);--soft:light-dark(#5b6068,#a6abb3);--line:light-dark(#dcdee2,#34373c);--red:light-dark(#c8102e,#8c1024);--hot:light-dark(#c8102e,#ff7084);--tint:light-dark(#fdecee,#34181d);--key:light-dark(#fff,#1b1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:var(--red);color:#fff}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 8px;font-weight:700}h2{font-size:26px;line-height:1.25;margin:0 0 8px}h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}.note{color:var(--soft);font-size:14px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input{width:100%;height:56px;font:inherit;font-size:20px;padding:0 16px;border:0;border-radius:8px;background:var(--key);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid light-dark(#15171a,#fff);outline-offset:2px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px;align-items:center;font-size:14px}.try button{min-height:44px;padding:0 14px;background:none;border:1px solid #ffffff99;border-radius:8px;color:#fff}
+.row{display:flex;gap:clamp(3px,.7vw,8px);justify-content:center;margin-bottom:clamp(4px,.7vw,8px)}
+.k{flex:0 1 calc(10% - 4px);height:clamp(60px,7vw,74px);padding:5px 2px 3px;border:0;border-radius:8px;background:var(--key);color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.k b{font-size:clamp(15px,2vw,20px);line-height:1.2;color:var(--hot)}.k span{font-size:clamp(13px,1.8vw,18px);line-height:1.3;word-break:break-all;text-align:center}
+.k[aria-pressed=true]{background:#15171a;color:#fff}.k[aria-pressed=true] b{color:#fff}
+@media(max-width:600px){.k span i:nth-child(n+3){display:none}}i{font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 24px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start}.card>big{font-size:52px;line-height:1.1}
+code{font:600 17px/1.4 ui-monospace,Menlo,Consolas,monospace}code b,.hot{color:var(--hot)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}td:first-child{white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.g{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.g>code{color:var(--soft)}.g div{display:flex;justify-content:space-between;gap:10px;font-size:17px}.g .me{background:var(--tint);margin:0 -8px;padding:0 8px;border-radius:4px}
+.ln{display:grid;grid-template-columns:18px 1fr;gap:8px}.ex{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.ch{border:0;background:none;padding:0 2px;min-height:40px;font-size:20px}.ch:hover{color:var(--hot)}
+.chars{font-size:20px;line-height:1.9;display:flex;flex-wrap:wrap;gap:2px 14px}.chars small{font:600 14px ui-monospace,Menlo,monospace;color:var(--soft);margin-left:2px}
+.more{min-height:44px;padding:0 20px;margin-top:16px;border:1px solid var(--ink);background:none;border-radius:8px}.tint{background:var(--tint)}
+ol{padding-left:1.3em;max-width:68ch;margin:0}li{margin:6px 0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em;white-space:normal!important}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--soft);font-size:14px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="hero band"><div class="in">
+<h1>小鹤辅码字典</h1>
+<p>词打出来不对时，在末字后面补 1 码。补哪一码，在这里查。</p>
+<label for="q">查汉字、词语、拼音或双拼编码</label>
+<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：直到、异议、uiji" value="直到">
+<div class="try" id="try"><span>试试</span></div>
+<div id="kb" role="group" aria-label="辅码键盘，点击按键查看偏旁"></div>
+<p style="margin:12px 0 0;font-size:14px">键上是该键最常见的偏旁。点一个键，看它的全部部件和例字。</p>
+</div></header>
+<main>
+<section class="band" id="result" aria-live="polite"><div class="in" id="out"></div></section>
+<section class="band tint" id="rules"><div class="in"><h2>规则只有三条</h2>
+<div class="two"><ol><li><b>第 1 码看开头的部件，第 2 码看最后的部件，都拆到最小。</b>“道”是辶加首，首的末尾是自，所以取辶和自，辅码 <code>zz</code>。</li><li><b>部件多数取名称的声母。</b>zh、ch、sh 分别记作 <code>v</code>、<code>i</code>、<code>u</code>，例如竹是 <code>v</code>、石是 <code>u</code>。</li><li><b>拆不出部件，就看笔画。</b>另有二十多个部件是固定键，例如日、月、目都是 <code>o</code>，在下面的表里标为“固定键”。</li></ol>
+<table><thead><tr><th>笔画</th><th>键</th><th>开头是它的字</th></tr></thead><tbody id="strokes"></tbody></table></div>
+<h3>在哪里补</h3>
+<table><thead><tr><th>情况</th><th>打法</th><th>例子</th></tr></thead><tbody>
+<tr><td>两字词</td><td>末字后补 1 码</td><td><code>vidc<b>a</b></code> 直到</td></tr>
+<tr><td>末字补码无效</td><td>改在首字后补 1 码</td><td><code>vi<b>d</b>dc</code> 之道</td></tr>
+<tr><td>长句中的词</td><td>在该词末字后补 1 码，继续往后打</td><td><code>womfyzyiyi<b>y</b>uima</code> 我们有异议是吗</td></tr>
+<tr><td>单字</td><td>补 1 码，不够再补第 2 码</td><td><code>vi<b>uq</b></code> 直</td></tr></tbody></table></div></section>
+<section class="band" id="parts"><div class="in"><h2>偏旁部件总表</h2><p class="note">共 328 个部件，按用到它的字数从多到少排列。同一个部件在开头和末尾用同一个键。</p><div id="pf"></div></div></section>
+<section class="band tint" id="single"><div class="in"><h2>全部单字</h2><p class="note">6,763 个字，每个字都写明两个码的来历。按常用程度排列；找具体的字，用最上面的搜索框更快。</p><div id="sg"></div><button class="more" id="more1">再显示 200 个字</button></div></section>
+<section class="band" id="dup"><div class="in"><h2>常见重码词</h2><p class="note">红色字母是要补的辅码；没有红色的本来就排第一；“需选词”表示补 1 到 2 码仍排不到第一。</p><div class="groups" id="gs"></div><button class="more" id="more">再显示 60 组</button></div></section>
+<section class="band tint"><div class="in"><h2>数据说明</h2><p>适用于万象拼音 PRO 15.14.2，双拼为小鹤，辅码为鹤形直接辅助。收录 6,763 个常用简体字和 15,965 个有重码的两字词。</p><p>重码词的打法都用输入引擎逐条测试过，测试时没有上文。打开“参考上文选词”后，实际首选可能随前文变化。</p><p>编码和词库来自万象拼音，单字拆法来自 rime-fast-xhup 的反查词典，上级部件来自 CHISE IDS，均已与词库辅码逐字核对。其中 117 个字的拆法为推断，字卡上有标注。部件名称和“怎么记”是为方便记忆写的说明，不是鹤形官方原文。</p></div></section>
+</main>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),A=window.AUX,esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=new Map(),list=A.chars.split('\n').map(l=>{const [c,a,r,f,e,u,v,g,alt]=l.split('|');const o={c,a,r:r.split(',').map(x=>x.split(' ')),p:[f,e],u:[u,v],g,alt};C.set(c,o);return o});
+const W=new Map(),G=A.words.split('\n').map(l=>{const [k,v]=l.split('|');const g={k,w:v.split(',').map(x=>{const [w,n,h]=x.split(' ');return{w,n:+n,h}})};g.w.forEach(x=>W.has(x.w)?W.get(x.w).push(g):W.set(x.w,[g]));return g});
+const plain=s=>s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,'').normalize('NFC');
+const mark=x=>x.n<0?'<span class="note">需选词</span>':'<code>'+(x.n===0?x.h:x.n===1?x.h.slice(0,4)+'<b>'+x.h.slice(4)+'</b>':x.n===2?x.h.slice(0,2)+'<b>'+x.h[2]+'</b>'+x.h.slice(3):x.n===3?x.h.slice(0,4)+'<b>'+x.h.slice(4)+'</b>':x.h.slice(0,2)+'<b>'+x.h.slice(2,4)+'</b>'+x.h.slice(4))+'</code>';
+const group=(g,me)=>`<div class="g"><code>${g.k}</code>${g.w.map(x=>`<div class="${x.w===me?'me':''}"><span>${x.w}</span>${mark(x)}</div>`).join('')}</div>`;
+const PT=new Map(A.parts.map(p=>[p[0],p]));
+const zh={zh:'v',ch:'i',sh:'u'};
+const why=p=>{const x=PT.get(p);if(!x[3])return '固定键，需记住';const [w,y]=x[3].split(' '),s=plain(y),z=zh[s.slice(0,2)];return `取“${w}”${y}`+(z?`，${s.slice(0,2)} 记作 ${z}`:'')};
+const nm=p=>{const x=PT.get(p);return (p.length>1&&p.codePointAt(0)<65536?'':p+' ')+x[2]};
+const line=(o,i)=>`<div class="ln"><code><b>${o.a[i]}</b></code><span>${nm(o.p[i])}<span class="note">　${why(o.p[i])}${o.u[i]?`。它是“${o.u[i]}”的${i?'末尾':'开头'}`:''}</span></span></div>`;
+const card=o=>`<div class="card"><big>${o.c}</big><div><div>辅码 <code><b>${o.a}</b></code>${o.alt?`，也可打 <code><b>${o.alt}</b></code>`:''}</div>${o.r.map(r=>`<div>${r[0]} <code>${r[1]}</code></div>`).join('')}</div><div class="ex">${line(o,0)}${line(o,1)}${o.g?'<div class="note">拆法为推断，编码以词库为准。</div>':''}</div></div>`;
+const small=o=>`<button class="ch" data-c="${o.c}">${o.c}<small>${o.a}</small></button>`;
+const table=t=>`<table class="stack"><thead><tr><th>部件</th><th>键</th><th>怎么记</th><th>在开头的字</th><th>在末尾的字</th></tr></thead><tbody>${t.map(r=>`<tr><td>${nm(r[0])}</td><td><code><b>${r[1]}</b></code></td><td>${why(r[0])}</td><td>${r[5]}</td><td>${r[7]}</td></tr>`).join('')}</tbody></table>`;
+let key='',shown=60;
+function draw(){const q=$('q').value.trim().toLowerCase();let h='';
+ document.querySelectorAll('.k').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+ if(key){const f=A.parts.filter(r=>r[1]===key),s=list.filter(o=>o.a[0]===key);
+  h=`<h2>${key.toUpperCase()} 键</h2>${table(f)}<h3>第 1 码是 ${key} 的常用字</h3><div class="chars">${s.slice(0,160).map(small).join('')}</div>`}
+ else if(!q)h='<h2>输入要查的字或词</h2><p>也可以点上面的键盘，按偏旁查。</p>';
+ else if(/^[a-züv;' ]+$/.test(q)){const k=q.replace(/[^a-zü]/g,''),gs=k.length>2?G.filter(g=>g.k.startsWith(k)||(k.length>4&&g.w.some(x=>x.h===k))).slice(0,60):[],cs=list.filter(o=>o.r.some(r=>r[1]===k||plain(r[0])===k)).slice(0,120);
+  h=`<h2>${esc(k)}</h2>`+(gs.length?`<h3>重码词</h3><div class="groups">${gs.map(g=>group(g)).join('')}</div>`:'')+(cs.length?`<h3>同音字</h3><div class="chars">${cs.map(small).join('')}</div>`:'')+(gs.length||cs.length?'':'<p>没有找到。可以输入单字的拼音、两个字母的双拼，或两字词的四码双拼。</p>')}
+ else{const cs=[...q].filter(c=>C.has(c)).map(c=>C.get(c)),n=[...q].length,gs=n===2?W.get(q)||[]:[];
+  h=`<h2>${esc(q)}</h2>`;
+  if(gs.length){const x=gs[0].w.find(x=>x.w===q);h+=`<p style="font-size:20px">${x.n<0?'补码后仍排不到第一，需要从候选中选':x.n===0?'直接打就是第一个 '+mark(x):'打 '+mark(x)}</p>`}
+  else if(n===2&&cs.length===2)h+=`<p>常用重码表里没有这个词。先直接打 <code>${cs.map(o=>o.r[0][1]).join('')}</code>，不对再补 <code><b>${cs[1].a[0]}</b></code>。这个打法按单字读音推算，没有测试。</p>`;
+  h+=`<div class="cards">${cs.map(card).join('')||'<p>没有收录这个字。这里只收常用简体字。</p>'}</div>`;
+  if(gs.length)h+=`<h3>同码的词</h3><div class="groups">${gs.map(g=>group(g,q)).join('')}</div>`;
+  if(n===1&&cs.length){const v=G.filter(g=>g.w.some(x=>x.w.includes(q)&&x.n)).slice(0,24);if(v.length)h+=`<h3>含“${esc(q)}”的重码词</h3><div class="groups">${v.map(g=>group(g,(g.w.find(x=>x.w.includes(q)&&x.n)||{}).w)).join('')}</div>`}}
+ $('out').innerHTML=h}
+const top={c:['艹','莫'],d:['氵','冫','大'],p:['丿','衤','礻'],l:['立','耒','⺊'],o:['日','月','目'],m:['木','门','米'],z:['辶','⻊','子'],w:['王','亠'],e:['阝','山','耳'],h:['火','禾','户'],b:['宀','疒','白'],k:['口','囗','贝'],i:['虫','车','彳'],u:['石','尸','饣']};
+$('kb').innerHTML=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div class="row">${[...r].map(k=>`<button class="k" data-k="${k}" aria-pressed="false"><b>${k.toUpperCase()}</b><span>${(top[k]||A.parts.filter(x=>x[1]===k&&x[0].length===1).slice(0,3).map(x=>x[0])).map(x=>`<i>${x}</i>`).join('')}</span></button>`).join('')}</div>`).join('');
+const go=()=>$('result').scrollIntoView({block:'start'});
+$('kb').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;key=key===b.dataset.k?'':b.dataset.k;draw();if(key)go()});
+$('q').addEventListener('input',()=>{key='';draw()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)go()});
+$('try').insertAdjacentHTML('beforeend',['直到','异议','时机','道','uiji'].map(x=>`<button>${x}</button>`).join(''));
+$('try').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;key='';draw();go()}});
+$('strokes').innerHTML=['一','丨','丿','丶','乛','ㄟ'].map(p=>{const x=PT.get(p);return `<tr><td>${nm(p)}</td><td><code><b>${x[1]}</b></code></td><td>${x[5]||'只用于末尾：'+x[7]}</td></tr>`}).join('');
+$('pf').innerHTML=table(A.parts);
+let n1=100;const all=()=>{$('sg').innerHTML=`<table class="stack"><thead><tr><th>字</th><th>双拼</th><th>辅码</th><th>第 1 码</th><th>第 2 码</th></tr></thead><tbody>${list.slice(0,n1).map(o=>`<tr><td style="font-size:22px">${o.c}</td><td>${o.r.map(r=>`${r[0]} <code>${r[1]}</code>`).join('<br>')}</td><td><code><b>${o.a}</b></code></td><td>${nm(o.p[0])}<div class="note">${why(o.p[0])}</div></td><td>${nm(o.p[1])}<div class="note">${why(o.p[1])}</div></td></tr>`).join('')}</tbody></table>`;$('more1').hidden=n1>=list.length};$('more1').addEventListener('click',()=>{n1+=200;all()});all();
+document.body.addEventListener('click',e=>{const b=e.target.closest('.ch');if(b){$('q').value=b.dataset.c;key='';draw();go()}});
+const dup=()=>{$('gs').innerHTML=G.slice(0,shown).map(g=>group(g)).join('');$('more').hidden=shown>=G.length};$('more').addEventListener('click',()=>{shown+=60;dup()});dup();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,key,shown}));
+const start=d=>{if(d&&d.q!=null){$('q').value=d.q;key=d.key||'';shown=d.shown||60;dup()}draw()};hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
